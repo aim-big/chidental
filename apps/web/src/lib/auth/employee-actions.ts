@@ -177,7 +177,8 @@ export async function deleteEmployee(input: { id: string }): Promise<ActionResul
     // no-cascade FKs, so the auth-user delete fails with an opaque DB error.
     // That attribution is meant to be preserved — steer the admin to deactivate
     // instead of surfacing the raw "Database error deleting user".
-    const dbConstraint = authErr.status === undefined || authErr.status >= 500 || /database error/i.test(authErr.message)
+    // Match GoTrue's own message only: a bare 5xx/network failure is not a constraint.
+    const dbConstraint = /database error/i.test(authErr.message)
     if (dbConstraint) {
       return {
         ok: false,
