@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { requirePermission } from '@/lib/auth/require-permission'
-import { usernameToEmail, USERNAME_PATTERN } from '@/lib/auth/username'
+import { normalizeUsername, usernameToEmail, USERNAME_PATTERN } from '@/lib/auth/username'
 import { wouldRemoveLastSuperadmin, type Profile, type Role } from '@chidental/shared'
 
 export type ActionResult = { ok: true } | { ok: false; error: string }
@@ -60,8 +60,8 @@ export async function createEmployee(input: {
   const gate = await requirePermission('staff.manage')
   if (!gate.ok) return gate
 
-  const username = input.username.trim()
-  const fullName = input.fullName.trim() || username
+  const username = normalizeUsername(input.username)
+  const fullName = input.fullName.trim() || input.username.trim()
   const { pin, roleId } = input
 
   if (!USERNAME_PATTERN.test(username)) {

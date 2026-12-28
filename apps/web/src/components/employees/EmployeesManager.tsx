@@ -245,7 +245,7 @@ function EmployeeDialog({
                 autoFocus
                 autoComplete="off"
               />
-              <p className="text-xs text-muted-foreground">3–30 letters, numbers, dot, dash or underscore. Used to sign in.</p>
+              <p className="text-xs text-muted-foreground">3–30 letters, numbers, dot, dash or underscore. Spaces become underscores. Used to sign in.</p>
             </div>
           )}
 
