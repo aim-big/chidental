@@ -12,7 +12,7 @@ effect immediately (the server re-checks on every write — no re-login needed).
 ## 1. Signing in
 
 - Go to **/login**. Enter your **User ID** (username) and **6-digit PIN**.
-- The username is mapped internally to `username@chidental.internal`; you never type an email.
+- The username is mapped internally to `username@chidentallab.local` (spaces become underscores); you never type an email.
 - Wrong credentials show "Invalid username or PIN". On success you land on the **Dashboard**.
 - Inactive employees are blocked from signing in.
 
